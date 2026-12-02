@@ -32,3 +32,22 @@ addEventListener('scroll',()=>{const y=scrollY;document.querySelector('header').
 $('#top').classList.toggle('on',y>500);
 let cur='';secs.forEach(x=>{if(y>=x.offsetTop-120)cur=x.id});
 links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+cur))});
+
+// theme toggle (remembers choice)
+try{const t=localStorage.theme;if(t)document.documentElement.dataset.theme=t}catch(_){}
+$('#theme').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';try{localStorage.theme=d.dataset.theme}catch(_){}};
+// WhatsApp float uses CONFIG number
+if(CONFIG.whatsapp)$('#wa').href='https://wa.me/'+CONFIG.whatsapp;else $('#wa').onclick=e=>{e.preventDefault();location.hash='contact'};
+// course finder
+$('#fb').onclick=()=>{const c=+$('#fc').value,g=$('#fg').value,o=$('#fr');
+ if(!c||!g){o.textContent='Please choose your class and goal.';return}
+ let t,d;
+ if(c<=10){t='Foundation Programme (Class '+c+')';d='Builds strong fundamentals in Maths & Science and prepares you early for '+({jee:'IIT JEE',neet:'NEET',board:'board exams'})[g]+'.'}
+ else if(g==='jee'){t='IIT JEE (Main & Advanced) – Class '+c;d='Physics, Chemistry and Maths with regular tests and doubt-clearing.'}
+ else if(g==='neet'){t='NEET (UG) – Class '+c;d='Physics, Chemistry and Biology focused on medical entrance.'}
+ else{t='Class '+c+' Board Preparation';d='Board-focused teaching with competitive-exam support.'}
+ o.innerHTML='<div class="card"><h3>✅ '+t+'</h3><p>'+d+'</p><p><a class="btn sm" href="#contact">Enquire for this course</a> <a class="btn sm alt" href="https://clat-gk01.vercel.app/" target="_blank" rel="noopener">Try a mock test</a></p></div>'};
+// reveal on scroll
+document.querySelectorAll('.card,.stat,.gal img').forEach(e=>e.classList.add('rv-in'));
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv-in').forEach(e=>ro.observe(e));
